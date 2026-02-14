@@ -1,24 +1,61 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+export default function Layout() {
+return (
+<Tabs
+screenOptions={{
+headerShown: false,
+tabBarActiveTintColor: "#000000",
+tabBarInactiveTintColor: "#000000",
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+tabBarLabelStyle: {
+fontSize: 13,
+fontWeight: "700",
+},
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+tabBarStyle: {
+backgroundColor: "#4dd0e1",
+borderTopWidth: 0,
+paddingTop: 14,
+paddingBottom: 14,
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+shadowColor: "#C5D6BA",
+shadowOpacity: 0.4,
+shadowRadius: 16,
+elevation: 10,
+},
+}}
+>
+<Tabs.Screen
+name="index"
+options={{
+title: "หน้าแรก",
+tabBarIcon: ({ color, size }) => (
+<Ionicons name="home" size={size} color={color} />
+),
+}}
+/>
+
+<Tabs.Screen
+name="list"
+options={{
+title: "รายการ",
+tabBarIcon: ({ color, size }) => (
+<Ionicons name="list" size={size} color={color} />
+),
+}}
+/>
+
+<Tabs.Screen
+name="add"
+options={{
+title: "เพิ่ม",
+tabBarIcon: ({ color, size }) => (
+<Ionicons name="add-circle" size={size + 4} color={color} />
+),
+}}
+/>
+</Tabs>
+);
 }
